@@ -1,4 +1,14 @@
 var res = document.querySelector('#res')
+var noWords = [
+    "Backspace", "Alt", "Tab", 
+    "Shift", "Control", "CapsLock", "AltGraph", 
+    "ArrowLeft", "ArrowRight", "ArrowDown", "ArrowUp",
+    "Delete", "Insert", "End", "NumLock", 
+    "F1","F2", "F3", "F4", "F5", "F6", "F7", "F8", "F9", "F10", "F11", "F12",
+    "AudioVolumeMute", "AudioVolumeUp", "AudioVolumeDown", 
+    "MediaPlayPause", "Meta", "LaunchApplication2", "Home", 
+    "PageUp", "PageDown", "Clear", "Enter"
+]
 
 function zero() {
     res.textContent += '0'
@@ -230,7 +240,7 @@ function enter(){
 }
 
 
-const letters = ["A", "S", "Q"];d
+const letters = ["A", "S", "Q"];
 
 // Capturando o evento de clique de qualquer elemento do documento
 document.addEventListener("click", (e) => {
@@ -260,18 +270,30 @@ document.addEventListener("click", (e) => {
     }
 });
 
-// Função que pega o estado atual do icon sinalizador e retorna se está (on ou off)
+
+document.addEventListener("keydown", (e) => {
+    const key = e.key;
+
+    if(noWords.includes(key)) {
+        if(key === "Backspace") {
+            backspace();
+        }
+
+        if(key === "CapsLock") {
+            capslk();
+        }
+
+        return;
+    }
+
+    res.textContent += key
+});
+
 function getCapsLockState() {
     const capsLockStateIcon = document.querySelector(".caps-lock-state-icon");
     const capsLockState = capsLockStateIcon.classList.item(1);
     return capsLockState;
 }
-
-/**
- * Ao clicar no botão capsLock no teclado esta função adiciona a classe (on ou off) na classe (.caps-lock-state-icon),
- * e de acordo com o estado atual ele faz a inversão, se estiver on fica off e vice versa.
- */
-
 
 
 function capslk() {
